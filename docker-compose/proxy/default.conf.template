@@ -9,8 +9,8 @@ server {
     listen       443 ssl;
     server_name  testnet.kalyscan.io;
     proxy_http_version 1.1;
-    ssl_certificate /etc/letsencrypt/live/testnet.kalyscan.io/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/testnet.kalyscan.io/privkey.pem;
+    ssl_certificate /etc/nginx/certs/fullchain.pem;
+    ssl_certificate_key /etc/nginx/certs/privkey.pem;
 
     location ~ ^/(api|socket|sitemap.xml|auth/auth0|auth/auth0/callback|auth/logout) {
         proxy_pass            ${BACK_PROXY_PASS};
@@ -39,8 +39,8 @@ server {
     listen       80;
     listen       443 ssl;
     server_name  stats.testnet.kalyscan.io;
-    ssl_certificate /etc/letsencrypt/live/testnet.kalyscan.io/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/testnet.kalyscan.io/privkey.pem;
+    ssl_certificate /etc/nginx/certs/fullchain.pem;
+    ssl_certificate_key /etc/nginx/certs/privkey.pem;
     proxy_http_version 1.1;
     proxy_hide_header Access-Control-Allow-Origin;
     proxy_hide_header Access-Control-Allow-Methods;
@@ -64,8 +64,8 @@ server {
     listen       80;
     listen       443 ssl;
     server_name  visualize.testnet.kalyscan.io;
-    ssl_certificate /etc/letsencrypt/live/testnet.kalyscan.io/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/testnet.kalyscan.io/privkey.pem;
+    ssl_certificate /etc/nginx/certs/fullchain.pem;
+    ssl_certificate_key /etc/nginx/certs/privkey.pem;
     proxy_http_version 1.1;
     proxy_hide_header Access-Control-Allow-Origin;
     proxy_hide_header Access-Control-Allow-Methods;
