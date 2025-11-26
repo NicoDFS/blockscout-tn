@@ -93,7 +93,3 @@ services:
     extends:
       file: ./services/nginx.yml
       service: proxy
-
-networks:
-  web-proxy:
-    external: true
